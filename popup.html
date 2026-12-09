@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ContextRelay</title>
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111318;
+      color: #e6e8ef;
+      font-size: 12.5px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #1f2937;
+      color: #93c5fd;
+    }
+    .card {
+      background: #181c24;
+      border: 1px solid #262c3a;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .label {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #30384b;
+      background: #0e1117;
+      color: #f3f4f6;
+      font-size: 12px;
+    }
+    button {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      background: #222836;
+      color: #f9fafb;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2d3548;
+    }
+    button.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-box {
+      background: #0e1117;
+      border: 1px solid #222733;
+      border-radius: 6px;
+      padding: 8px;
+    }
+    .stat-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .status-line {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #93c5fd;
+      min-height: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h2>
+    <span>ContextRelay</span>
+    <span class="badge">v0.4.0</span>
+  </h2>
+
+  <div class="card">
+    <div class="label">Tab Routing</div>
+    <div id="tab-info" class="label" style="color:#d1d5db;">Source: none | Target: none</div>
+    <div class="row">
+      <button id="bind-source">Bind Source</button>
+      <button id="bind-target">Bind Target</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">OpenRouter API Key (Free Models)</div>
+    <input id="or-key" type="password" placeholder="sk-or-v1-..." />
+    <div class="row" style="margin-top:8px;">
+      <button id="save-key">Save Key</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Telemetry</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="label">Raw Prose</div>
+        <div id="raw-tokens" class="stat-val">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Compacted</div>
+        <div id="compacted-tokens" class="stat-val">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Saved</div>
+        <div id="saved-pct" class="stat-val">0%</div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Relays</div>
+        <div id="relay-count" class="stat-val">0</div>
+      </div>
+    </div>
+  </div>
+
+  <button id="trigger-relay" class="primary" style="width:100%;">Compact & Stage in Target Tab</button>
+  <div id="status" class="status-line"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
